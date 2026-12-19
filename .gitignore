@@ -1,0 +1,54 @@
+# Java and Maven
+target/
+*.class
+*.jar
+*.war
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+
+# Kubernetes
+*.kubeconfig
+
+# Jenkins
+jenkins_home/
+credentials.xml
+secrets.xml
+
+# Kubernetes local configuration
+.kube/
+kubeconfig
+kubeconfig.*
+
+# Private keys and certificates
+*.p12
+*.pfx
+*.crt
+
+# Terraform variables
+*.tfvars
+*.tfvars.json
