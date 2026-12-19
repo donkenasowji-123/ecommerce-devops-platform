@@ -29,7 +29,17 @@ pipeline {
         stage('Unit Tests') {
             steps {
                 dir("${SERVICE_DIR}") {
-                    sh './mvnw test'
+                    withEnv([
+                        'SPRING_DATASOURCE_URL=jdbc:postgresql://ecommerce-postgres:5432/ecommerce_users',
+                        'SPRING_DATASOURCE_USERNAME=ecommerce_admin'
+                    ]) {
+                        sh '''
+                            set +x
+                            export SPRING_DATASOURCE_PASSWORD="$(docker exec ecommerce-postgres printenv POSTGRES_PASSWORD)"
+                            ./mvnw test
+                            unset SPRING_DATASOURCE_PASSWORD
+                        '''
+                    }
                 }
             }
         }
