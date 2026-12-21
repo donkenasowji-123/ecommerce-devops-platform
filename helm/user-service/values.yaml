@@ -1,0 +1,80 @@
+replicaCount: 1
+
+image:
+  repository: sowjanyad12/ecommerce-user-service
+  pullPolicy: Always
+  tag: "latest"
+
+imagePullSecrets: []
+
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: false
+  automount: false
+  annotations: {}
+  name: ""
+
+service:
+  type: ClusterIP
+  port: 8080
+
+database:
+  configMapName: user-service-config
+  configMapKey: SPRING_DATASOURCE_URL
+  jdbcUrl: jdbc:postgresql://ecommerce-postgres:5432/ecommerce_users
+  secretName: ecommerce-db-secret
+  usernameKey: SPRING_DATASOURCE_USERNAME
+  passwordKey: SPRING_DATASOURCE_PASSWORD
+
+startupProbe:
+  httpGet:
+    path: /actuator/health
+    port: 8080
+  periodSeconds: 10
+  timeoutSeconds: 5
+  failureThreshold: 30
+
+readinessProbe:
+  httpGet:
+    path: /actuator/health/readiness
+    port: 8080
+  periodSeconds: 10
+  timeoutSeconds: 5
+  failureThreshold: 3
+
+livenessProbe:
+  httpGet:
+    path: /actuator/health/liveness
+    port: 8080
+  periodSeconds: 20
+  timeoutSeconds: 5
+  failureThreshold: 3
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+autoscaling:
+  enabled: false
+
+ingress:
+  enabled: false
+
+httpRoute:
+  enabled: false
+
+podAnnotations: {}
+podLabels: {}
+podSecurityContext: {}
+securityContext: {}
+volumes: []
+volumeMounts: []
+nodeSelector: {}
+tolerations: []
+affinity: {}
