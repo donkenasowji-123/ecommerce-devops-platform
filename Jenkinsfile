@@ -45,6 +45,21 @@ pipeline {
             }
         }
 
+        stage('SonarQube Analysis') {
+            steps {
+                dir("${SERVICE_DIR}") {
+                    withSonarQubeEnv('sonarcloud') {
+                        sh '''
+                            ./mvnw sonar:sonar \
+                                -Dsonar.projectKey=donkenasowji-123_ecommerce-devops-platform \
+                                -Dsonar.organization=donkenasowji-123 \
+                                -Dsonar.host.url=https://sonarcloud.io
+                        '''
+                    }
+                }
+            }
+        }
+
         stage('Docker Build') {
             steps {
                 dir("${SERVICE_DIR}") {
