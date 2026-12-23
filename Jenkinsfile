@@ -49,12 +49,19 @@ pipeline {
             steps {
                 dir("${SERVICE_DIR}") {
                     withSonarQubeEnv('sonarcloud') {
-                        sh '''
-                            ./mvnw org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
-                                -Dsonar.projectKey=donkenasowji-123_ecommerce-devops-platform \
-                                -Dsonar.organization=donkenasowji-123 \
-                                -Dsonar.host.url=https://sonarcloud.io
-                        '''
+                        withEnv(["SONAR_TOKEN=${env.SONAR_AUTH_TOKEN}"]) {
+                            sh '''
+                                test -n "$SONAR_TOKEN" || {
+                                    echo "ERROR: SonarQube token is missing"
+                                    exit 1
+                                }
+
+                                ./mvnw org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+                                    -Dsonar.projectKey=donkenasowji-123_ecommerce-devops-platform \
+                                    -Dsonar.organization=donkenasowji-123 \
+                                    -Dsonar.host.url=https://sonarcloud.io
+                            '''
+                        }
                     }
                 }
             }
