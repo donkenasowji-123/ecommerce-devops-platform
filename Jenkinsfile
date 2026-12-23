@@ -50,7 +50,7 @@ pipeline {
                 dir("${SERVICE_DIR}") {
                     withSonarQubeEnv('sonarcloud') {
                         sh '''
-                            ./mvnw sonar:sonar \
+                            ./mvnw org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
                                 -Dsonar.projectKey=donkenasowji-123_ecommerce-devops-platform \
                                 -Dsonar.organization=donkenasowji-123 \
                                 -Dsonar.host.url=https://sonarcloud.io
